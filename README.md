@@ -1,0 +1,14 @@
+This is a project dedicated to get me familiar with using linux, bash, git, and python, basically the starting point in my DevOps journey!
+
+Day 1: 
+I created the folder.
+I used echo to print date, disk usage and memory, froma file. I also had to use chmod to allow user(me) to be able to execute the file.
+Used tools: chmod,echo, df -h, free -h, date, mkdir, vim filename(to write the code).
+
+Day 2: 
+Now i have to make sure that everytime i run the code, a file gets saved into a folder called logs(and the folder gets created if it does'nt exist yet). The file name must be report_date that the code gets runned. So i used Cat to forward the returned result of day 1 into the report file. Basically the report file will have the name of the infra, date, disk usage and memory, and it gets saved into the logs folder.
+used tools: mkdir, cat(>>), date +%F(gets the current full date), touch, cd ../(my code didnt work until i added this to the report_file because the log folder was on folder above, and i was calling the code from the scripts folder).
+
+Day 3:
+Committing to Github and also updating the Readme.md file. I have to commit through ssh only.
+Used tools: git branh -M main, git remote add, git push.
