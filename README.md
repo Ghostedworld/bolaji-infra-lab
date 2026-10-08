@@ -12,3 +12,8 @@ used tools: mkdir, cat(>>), date +%F(gets the current full date), touch, cd ../(
 Day 3:
 Committing to Github and also updating the Readme.md file. I have to commit through ssh only.
 Used tools: git branh -M main, git remote add, git push.
+
+Day 4:
+Added a line of code to count the number of report files in the log folder and print it out. I also untracked the log file, and other "sensitive" files from git.
+Tools: ls, |, wc -l, git rm --cached -r(for folder), git rm --cached(for file).
+

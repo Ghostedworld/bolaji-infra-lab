@@ -1,14 +1,18 @@
 #!/bin/bash
 
-REPORT_FILE="logs/report_$(date +%F).txt"
+BASE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+LOG_DIR="$BASE_DIR/logs"
+REPORT_FILE="$LOG_DIR/report_$(date +%F).txt"
 
-mkdir ../logs && touch ../$REPORT_FILE
+mkdir -p "$LOG_DIR"
 
-echo "== Bolaji's Infra ==" >> ../$REPORT_FILE
-echo "Date: $(date)" >> ../$REPORT_FILE
-echo "Disk Usage:" >> ../$REPORT_FILE
-df -h >> ../$REPORT_FILE
-echo "Memory:" >> ../$REPORT_FILE
-free -h >> ../$REPORT_FILE
+echo "== Bolaji's Infra ==" >> $REPORT_FILE
+echo "Date: $(date)" >> $REPORT_FILE
+echo "Disk Usage:" >> $REPORT_FILE
+df -h >> $REPORT_FILE
+echo "Memory:" >> $REPORT_FILE
+free -h >> $REPORT_FILE
 
 echo "Saved to $REPORT_FILE!"
+
+echo "You currently have $(ls "$LOG_DIR" | wc -l) total number of reports."
