@@ -17,3 +17,6 @@ Day 4:
 Added a line of code to count the number of report files in the log folder and print it out. I also untracked the log file, and other "sensitive" files from git.
 Tools: ls, |, wc -l, git rm --cached -r(for folder), git rm --cached(for file).
 
+Day 5:
+Today was pretty hard, had to use tools i doubt i'll be able to remember without searching the web, but i succeeded in using python to search my log file, read the most recent file and print its last three line if it exists.
+Tools: os, glob, open(), readlines()[]
