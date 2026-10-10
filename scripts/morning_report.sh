@@ -2,7 +2,9 @@
 
 BASE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 LOG_DIR="$BASE_DIR/logs"
+SCRIPT_DIR="$BASE_DIR/scripts"
 REPORT_FILE="$LOG_DIR/report_$(date +%F).txt"
+
 
 mkdir -p "$LOG_DIR"
 
@@ -16,3 +18,6 @@ free -h >> $REPORT_FILE
 echo "Saved to $REPORT_FILE!"
 
 echo "You currently have $(ls "$LOG_DIR" | wc -l) total number of reports."
+
+
+python3 "$SCRIPT_DIR/log_reader.py"

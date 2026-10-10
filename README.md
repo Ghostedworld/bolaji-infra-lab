@@ -20,3 +20,7 @@ Tools: ls, |, wc -l, git rm --cached -r(for folder), git rm --cached(for file).
 Day 5:
 Today was pretty hard, had to use tools i doubt i'll be able to remember without searching the web, but i succeeded in using python to search my log file, read the most recent file and print its last three line if it exists.
 Tools: os, glob, open(), readlines()[]
+
+Day 6:
+I guess it gets harder everyday, cos today really drained. I was to convert every pathway in my morning_report.sh file to absolute paths so that the paths are called correctly no matter where i run the script, and also call the log_reader.py file at the bottom of my morning_report file. It worked but then another issue popped out, the log_reader.py file has rlative paths in it so its not getting called if i run my script outside of the scripts folder, so i had to find a way to get the file current directory, so i can cd to the mother directory, but python doesnt work like bash, had to dig deep. I found the Path() module, so i tried using Path().cwd() but it only gets the diretory where the scripts is being run, i later found the Path(__file__).parent which finally solved my problem.
+Tools: BASH_SOURCE[0], pathlib, Path, Path(__file__).parent.
