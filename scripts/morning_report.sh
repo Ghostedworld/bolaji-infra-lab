@@ -5,7 +5,6 @@ LOG_DIR="$BASE_DIR/logs"
 SCRIPT_DIR="$BASE_DIR/scripts"
 REPORT_FILE="$LOG_DIR/report_$(date +%F).txt"
 
-
 mkdir -p "$LOG_DIR"
 
 echo "== Bolaji's Infra ==" >> $REPORT_FILE
@@ -15,9 +14,8 @@ df -h >> $REPORT_FILE
 echo "Memory:" >> $REPORT_FILE
 free -h >> $REPORT_FILE
 
-echo "Saved to $REPORT_FILE!"
+echo "Saved to $REPORT_FILE"
 
-echo "You currently have $(ls "$LOG_DIR" | wc -l) total number of reports."
-
+echo "You currently have "$(ls "$LOG_DIR" | wc -l)" total number of reports."
 
 python3 "$SCRIPT_DIR/log_reader.py"

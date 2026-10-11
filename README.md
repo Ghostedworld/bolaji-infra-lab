@@ -24,3 +24,6 @@ Tools: os, glob, open(), readlines()[]
 Day 6:
 I guess it gets harder everyday, cos today really drained. I was to convert every pathway in my morning_report.sh file to absolute paths so that the paths are called correctly no matter where i run the script, and also call the log_reader.py file at the bottom of my morning_report file. It worked but then another issue popped out, the log_reader.py file has rlative paths in it so its not getting called if i run my script outside of the scripts folder, so i had to find a way to get the file current directory, so i can cd to the mother directory, but python doesnt work like bash, had to dig deep. I found the Path() module, so i tried using Path().cwd() but it only gets the diretory where the scripts is being run, i later found the Path(__file__).parent which finally solved my problem.
 Tools: BASH_SOURCE[0], pathlib, Path, Path(__file__).parent.
+
+Day 7:
+I'm supposed to make my scripts work in a way that if i delete my logs folder, or don't have one, a new folder gets created by itself without any error but turns out i've already achieved that with the way i structured my scripts, so i spent today deleting my scripts and rewriting if from scratct without any help. Basically going over everything i learnt this week.

@@ -3,7 +3,7 @@ import os
 import glob
 
 scripts_dir = (Path(__file__).parent)
-logs_dir = scripts_dir.parent / "logs"
+logs_dir = scripts_dir.parent/ "logs"
 search_pattern = f"{logs_dir}/*"
 contents = glob.glob(search_pattern)
 
@@ -16,5 +16,5 @@ if contents:
 			print(line.strip())
 
 else:
-	print("No reports found!")
+	print("No report found!")
 
