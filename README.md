@@ -27,3 +27,7 @@ Tools: BASH_SOURCE[0], pathlib, Path, Path(__file__).parent.
 
 Day 7:
 I'm supposed to make my scripts work in a way that if i delete my logs folder, or don't have one, a new folder gets created by itself without any error but turns out i've already achieved that with the way i structured my scripts, so i spent today deleting my scripts and rewriting if from scratct without any help. Basically going over everything i learnt this week.
+
+Day 8:
+I used grep to search for error words in the syslog file, then pipe head to it to get the top 5 results, and the put it in the morning_report.sh file. After confirming it works, i used tail -n 10 for the report file generated to confirm it pops up in the file.
+Tools: grep, head -n, tail -n, | (moving on forward i wont be referencing tools ive used before on a new day)
