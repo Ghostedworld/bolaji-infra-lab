@@ -10,8 +10,7 @@ mkdir -p "$LOG_DIR"
 
 echo "== Bolaji's Infra ==" >> $REPORT_FILE
 echo "Date: $(date)" >> $REPORT_FILE
-echo "Disk Usage:" >> $REPORT_FILE
-df -h >> $REPORT_FILE
+df -h / | tail -n 1 | awk '{print "Disk Usage: " $5}' >> $REPORT_FILE
 echo "Memory:" >> $REPORT_FILE
 free -h >> $REPORT_FILE
 echo "Systems Alert:" >> $REPORT_FILE
@@ -22,3 +21,6 @@ echo "Saved to $REPORT_FILE"
 echo "You currently have "$(ls "$LOG_DIR" | wc -l)" total number of reports."
 
 python3 "$SCRIPT_DIR/log_reader.py"
+
+
+

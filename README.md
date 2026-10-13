@@ -31,3 +31,7 @@ I'm supposed to make my scripts work in a way that if i delete my logs folder, o
 Day 8:
 I used grep to search for error words in the syslog file, then pipe head to it to get the top 5 results, and the put it in the morning_report.sh file. After confirming it works, i used tail -n 10 for the report file generated to confirm it pops up in the file.
 Tools: grep, head -n, tail -n, | (moving on forward i wont be referencing tools ive used before on a new day)
+
+Day 9:
+I had to reformat the df -h command to return just the c drive / usage percentage. Initailly i used sed to get from the second line up to the total amount of lines there, and the pipe awk to get the percentage column it worked but turns out i dont need sed for that, i could just / to the df command and then pipe tail to it and then pipe awk to it.
+Tools: df -h /, awk, awk '{print $5}', sed(even though i had to remove it, i used it and learnt something from it)
