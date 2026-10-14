@@ -35,3 +35,7 @@ Tools: grep, head -n, tail -n, | (moving on forward i wont be referencing tools 
 Day 9:
 I had to reformat the df -h command to return just the c drive / usage percentage. Initailly i used sed to get from the second line up to the total amount of lines there, and the pipe awk to get the percentage column it worked but turns out i dont need sed for that, i could just / to the df command and then pipe tail to it and then pipe awk to it.
 Tools: df -h /, awk, awk '{print $5}', sed(even though i had to remove it, i used it and learnt something from it)
+
+Day 10:
+I used while loop to echo heartbeat every 5 seconds, then usd '&' to allow background task while it goes on, then used ps aux | grep inifinite to get its pid, ran kill pid to kill its process, and then ps aux | grep inifinite to finally confirm its dead.
+Tools: while true do, sleep, ps, aux, kill. 
