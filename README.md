@@ -38,4 +38,8 @@ Tools: df -h /, awk, awk '{print $5}', sed(even though i had to remove it, i use
 
 Day 10:
 I used while loop to echo heartbeat every 5 seconds, then usd '&' to allow background task while it goes on, then used ps aux | grep inifinite to get its pid, ran kill pid to kill its process, and then ps aux | grep inifinite to finally confirm its dead.
-Tools: while true do, sleep, ps, aux, kill. 
+Tools: while true do, sleep, ps, aux, kill, &.
+
+Day 11:
+I learnt how to use crontab to automate my morning_report.sh file, i made it run every 2 minutes. But there were some issues, like some stuff werent showing so i had to create a file to direct the logs and errors so i could see what went wrong. Turns out because the new file, which i name morning_report.log, is in my log folder, and its now my most recent file everytime the crontab runs, its what the log_reader.py file gets instead of  my most recent report_file, so i had to edit the py file to narrow down the seacrh. after confirming everythiing works, i then changed the crontab to run every 8am. I also had to deal with the syslog having no error, so i just have the system error header having nothing below it with made it look like something broke or isnt working, so i had to remove its head -n 5 piped to it and include -m to my grep, grep -m 5 -i, and then add || echo "No errors found!" >> $REPORT_FILE.
+Tools: crontab -l, crontab -e, > 2>&1, ||, grep -m

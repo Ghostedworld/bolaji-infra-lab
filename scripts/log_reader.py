@@ -4,7 +4,7 @@ import glob
 
 scripts_dir = (Path(__file__).parent)
 logs_dir = scripts_dir.parent/ "logs"
-search_pattern = f"{logs_dir}/*"
+search_pattern = f"{logs_dir}/report_*.txt"
 contents = glob.glob(search_pattern)
 
 if contents:

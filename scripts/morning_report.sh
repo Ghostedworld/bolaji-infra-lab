@@ -14,7 +14,7 @@ df -h / | tail -n 1 | awk '{print "Disk Usage: " $5}' >> $REPORT_FILE
 echo "Memory:" >> $REPORT_FILE
 free -h >> $REPORT_FILE
 echo "Systems Alert:" >> $REPORT_FILE
-grep -i "error" $SYSLOG | head -n 5 >> $REPORT_FILE
+grep -m 5 -i "error" $SYSLOG >> $REPORT_FILE || echo "No errors found!" >> $REPORT_FILE
 
 echo "Saved to $REPORT_FILE"
 
