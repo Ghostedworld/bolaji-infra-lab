@@ -52,3 +52,12 @@ Day 13:
 Today was about using lograte, seems kinda complicated. Took lots of googling, and asking ai how it works.Basically yo create a file using sudo vim /etc/logrotate.d/appname and then give it what to do. You must first point out the directory you want the automation to run in, it uses absolute path. And then tell it what to do {daily (runs everyday), rotate(the counter, and according to my current understanding, might be wrong or right, this is like a loop, goes through the numbers od files, and deletes if its more than it to maintain), compress(compresses the file according to the counter, if rotate is 30, compress the oldest file after more than 30 files), maxage(max amount of days before deleting, if maxage is 30, it deletes files older than 30 days). you can dry run it using sudo logrotate -d /etc/logrotate.d/appname and it confirms if it works.
 Tools: logrotate{daily, rotate, maxage}
 edit: just found out compress doesnt do that, its imediate compress. so i have to switch to weekly instead of daily so it compresses every week.
+
+Day 14:
+So I rearranged the schedule to leave sundays open for reviews and maybe working on completed days, but i wasnt really able to do anything that day.
+
+Day 15:
+I was ahead of schedule after the rearrangement, so i did the review I was supposed to do on sunday today.
+
+Day 16:
+
