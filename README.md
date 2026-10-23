@@ -62,3 +62,7 @@ I was ahead of schedule after the rearrangement, so i did the review I was suppo
 Day 16:
 I created a vault.txt file, and confirmed the file ownership is root:root, and then used single command privilege elevation to append a text to the vault file using tee -a. I then created a new user using adduser, add them to the sudo group using sudo usermod -aG sudo name, and then swicth to the new user using su - name. I then confirmed the user has access to the root using sudo ls -l /root.
 Tools: sudo, chown, su -, usermod -aG, adduser, tee -a.
+
+Day 17:
+Took to days away due to busy schedule and also working on a python lab, which by the way is way harder than this roadmap. Today i worked on querrying a public RESTAPI directly from my terminal using curl -s, and then using jq -r '.[]' o clean it up.
+Tools: curl -s, jq -r '.[]'.
