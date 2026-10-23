@@ -66,3 +66,7 @@ Tools: sudo, chown, su -, usermod -aG, adduser, tee -a.
 Day 17:
 Took to days away due to busy schedule and also working on a python lab, which by the way is way harder than this roadmap. Today i worked on querrying a public RESTAPI directly from my terminal using curl -s, and then using jq -r '.[]' o clean it up.
 Tools: curl -s, jq -r '.[]'.
+
+Day 18:
+I worked with Dig +short, nslookup, traceroute to lookup google.com ip4 address and also get a list of sequential gateway loops.
+Tools: dig +short, nslookup, traceroute.
