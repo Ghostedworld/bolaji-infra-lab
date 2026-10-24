@@ -70,3 +70,7 @@ Tools: curl -s, jq -r '.[]'.
 Day 18:
 I worked with Dig +short, nslookup, traceroute to lookup google.com ip4 address and also get a list of sequential gateway loops.
 Tools: dig +short, nslookup, traceroute.
+
+Day 19:
+I worked with python3 -m http.server 8080 to create a local server, and then i used ss tulpn | grep 8080 and lsof -i/i:8080 to find the pid of the active port :8080 being ran before killing it with kill pid. On a side note, i also used ps aux | grep 8080 to do the same thing but the recommended is ss -tulpn | grep 8080.
+Tools: python3 -m http.server, ss -tupln, lsof -i:8080.
