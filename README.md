@@ -74,3 +74,7 @@ Tools: dig +short, nslookup, traceroute.
 Day 19:
 I worked with python3 -m http.server 8080 to create a local server, and then i used ss tulpn | grep 8080 and lsof -i/i:8080 to find the pid of the active port :8080 being ran before killing it with kill pid. On a side note, i also used ps aux | grep 8080 to do the same thing but the recommended is ss -tulpn | grep 8080.
 Tools: python3 -m http.server, ss -tupln, lsof -i:8080.
+
+Day 20:
+Python is hard ngl. So i had to use urllib.response to perform a HTTP request, then parse the json body using json.loads() and then write it to a file in the log directory called metric.txt. I also had to handle error using urllib.error nd try-except block. Hard.
+Tools: urllib.response, urllib.error, try, except, json.load, open("", "w").
