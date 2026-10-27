@@ -78,3 +78,14 @@ Tools: python3 -m http.server, ss -tupln, lsof -i:8080.
 Day 20:
 Python is hard ngl. So i had to use urllib.response to perform a HTTP request, then parse the json body using json.loads() and then write it to a file in the log directory called metric.txt. I also had to handle error using urllib.error nd try-except block. Hard.
 Tools: urllib.response, urllib.error, try, except, json.load, open("", "w").
+
+Day 21:
+Free day so i did review from day 1 to 16, trying to do it from memory on a new user account. Stopped at 16 cos my battery died.
+
+Day 22:
+Worked on setting SSH client config file. Host is called my lab, and running ssh mylab initiates an SSH handshake, Hostname github.com and User is git. The IdentityFIle is directed to the ssh id file, and i used yes for the IdentitiesOnly.
+Tools: ssh, Host, Hostname, User, IdentityFile, IdentitiesOnly.
+
+Day 23:
+I worked in writing a client side git pre-commit hook that scans staged/committed files for a certain string that i cant add here cos else this file wont get staged. It was hard ngl, struggled with the bash if statement there, so i later had to get help from AI, but i can do it on my own from now on.
+Tools: git hooks, git diff --cached, grep -iE (case insensitive search), grep '^\+'(Looks for newly added lines).
