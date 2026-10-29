@@ -91,3 +91,4 @@ I worked in writing a client side git pre-commit hook that scans staged/committe
 Tools: git hooks, git diff --cached, grep -iE (case insensitive search), grep '^\+'(Looks for newly added lines).
 
 Testing git merge!
+Testing checkout/switch!
