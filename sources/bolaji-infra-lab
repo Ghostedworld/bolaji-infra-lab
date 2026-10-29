@@ -1,0 +1,7 @@
+tobereplaced/*.txt {
+	weekly
+	rotate 4
+	compress
+	delaycompress
+	maxage 30
+}
