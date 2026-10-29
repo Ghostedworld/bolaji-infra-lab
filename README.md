@@ -90,5 +90,3 @@ Day 23:
 I worked in writing a client side git pre-commit hook that scans staged/committed files for a certain string that i cant add here cos else this file wont get staged. It was hard ngl, struggled with the bash if statement there, so i later had to get help from AI, but i can do it on my own from now on.
 Tools: git hooks, git diff --cached, grep -iE (case insensitive search), grep '^\+'(Looks for newly added lines).
 
-Testing git merge!
-Testing checkout/switch!
