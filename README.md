@@ -90,5 +90,6 @@ Day 23:
 I worked in writing a client side git pre-commit hook that scans staged/committed files for a certain string that i cant add here cos else this file wont get staged. It was hard ngl, struggled with the bash if statement there, so i later had to get help from AI, but i can do it on my own from now on.
 Tools: git hooks, git diff --cached, grep -iE (case insensitive search), grep '^\+'(Looks for newly added lines).
 
-Main
-Switch to feature-a
+Day 24:
+I created a new branch, switched to it, edited a file there and committed the file. Then i switched back to my main, edited same file with something diferent and then committed it too. After everything, then i merged, which failed, so i had to open the filel to check the markers for which to leave or delete. and then "git add README.md", "git merge --continue" and finally pushed.
+Tools: git branch, git switch , git switch -c name, git checkout, git merge, git merge --continue.
