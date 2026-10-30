@@ -7,6 +7,7 @@ SCRIPTS_DIR="$BASE_DIR/scripts"
 
 logrotate_file_name="bolaji-infra-lab"
 systemd_file_name="morning_report.service"
+timer_file_name="morning_report.timer"
 
 user_name="$(whoami)"
 
@@ -15,9 +16,10 @@ logrotate_dir="/etc/logrotate.d"
 
 morning_report_file="$SCRIPTS_DIR/morning_report.sh"
 
-systemd_file="$SOURCES_DIR/morning_report.service"
-logrotate_file="$SOURCES_DIR/bolaji-infra-lab"
-timer_file="$SOURCES_DIR/morning_report.timer"
+systemd_file="$SOURCES_DIR/$systemd_file_name"
+logrotate_file="$SOURCES_DIR/$logrotate_file_name"
+timer_file="$SOURCES_DIR/$timer_file_name"
+
 sudo cp $logrotate_file $logrotate_dir && sudo cp $systemd_file $systemd_dir && sudo cp $timer_file $systemd_dir
 
 sudo sed -i "s|tobereplaced|$LOGS_DIR|g" "$logrotate_dir/$logrotate_file_name"

@@ -97,4 +97,8 @@ Tools: git branch, git switch , git switch -c name, git checkout, git merge, git
 Day 25:
 This the hardest i've done with bash, worked on almost everything i've used and new tools. On a fresh machine i'm to clone the infra lab repo into it and make it everythig works as it should, but due to the way i've structured my paths right from the beginning, everything worked smoothly without me breaking a sweat, except for the logrotate and systemd service files. That means i need to create a template that can get pushed to github and a setup .sh file that loads everything and sends them to the right directories when runned. Since the three template files(morning_report.service which is for systemd, morning_report.timer which is also for systemd and bolaji-infra-lab which is for logrotate) uses absolute paths, i have to make the setup file able to find the spot where the paths are to be and replace it with the correct absolute path and user name of the machine using sed. Then I madee the setup file copy them into the systemd and logrotate folders respectively and activated daemon-reload and systemctl enable --now at the bottom of the file.
 
-Tools: sed -i 's|||g' filename, git clone, cp, systemctl enable --now filename.timer
+Tools: sed -i 's|||g' filename, git clone, cp, systemctl enable --now filename.timer.
+
+Day 26:
+I worked on using tmux today. Getting familiar with starting sessions and detaching them,  and the re attaching them. Also window splitting so i can do multiple stuff at the same time, either horizontally or vertically.
+Tools: tmux, tmux new -s name, tmux ls, ctrl C + B, ctrl C + D, ctrl C + ", tmux attach -t name.

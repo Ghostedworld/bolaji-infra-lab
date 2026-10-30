@@ -5,6 +5,7 @@ LOG_DIR="$BASE_DIR/logs"
 SCRIPT_DIR="$BASE_DIR/scripts"
 REPORT_FILE="$LOG_DIR/report_$(date +%F).txt"
 SYSLOG="/var/log/syslog"
+LOG_READER="log_reader.py"
 
 mkdir -p "$LOG_DIR"
 
@@ -20,7 +21,7 @@ echo "Saved to $REPORT_FILE"
 
 echo "You currently have "$(ls "$LOG_DIR" | wc -l)" total number of reports."
 
-python3 "$SCRIPT_DIR/log_reader.py"
+python3 "$SCRIPT_DIR/$LOG_READER"
 
 
 
