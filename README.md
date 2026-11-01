@@ -102,3 +102,7 @@ Tools: sed -i 's|||g' filename, git clone, cp, systemctl enable --now filename.t
 Day 26:
 I worked on using tmux today. Getting familiar with starting sessions and detaching them,  and the re attaching them. Also window splitting so i can do multiple stuff at the same time, either horizontally or vertically.
 Tools: tmux, tmux new -s name, tmux ls, ctrl C + B, ctrl C + D, ctrl C + ", tmux attach -t name.
+
+Day 27:
+Today is about learning about the usage of apt, dpkg, make and gcc. "apt install" downloads and install packages from online while also resolving any sort of missing or uncompleted external dependency issues. "dpkg" install .deb files offline but fails if there are missing external dependencies the file needs. "make" calls to "gcc", which is a C/C++ compiler, to build its executable binaries that can be executed in the folder. "Make install" makes the created c/c++ excutable binaries accessible from any where, not just the folder. And lastly, "./configure" checks if the system meets up with the requirements needed, and if so it generates a "Makefile".
+Tools: apt, dpkg, make, make install, gcc, ./configure.
