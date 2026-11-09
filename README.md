@@ -107,4 +107,12 @@ Day 27:
 Today is about learning about the usage of apt, dpkg, make and gcc. "apt install" downloads and install packages from online while also resolving any sort of missing or uncompleted external dependency issues. "dpkg" install .deb files offline but fails if there are missing external dependencies the file needs. "make" calls to "gcc", which is a C/C++ compiler, to build its executable binaries that can be executed in the folder. "Make install" makes the created c/c++ excutable binaries accessible from any where, not just the folder. And lastly, "./configure" checks if the system meets up with the requirements needed, and if so it generates a "Makefile".
 Tools: apt, dpkg, make, make install, gcc, ./configure.
 
+Day 28:
+I did the phase 1 exam and passed most of it on my own, i'm planning on redoing it again any time soon on my own for everything this time, but i'm good enough to go for phase 2!
 
+Phase2:
+Here I learn about using Docker AWS and Terraform.
+
+Day 29:
+Today i installed Docker, created a basic python fastapi that returns success if done correctly, wrote my first docker code(still need more practice) and then built a docker image of it and ran it.
+Tools: Docker, FastAPI, docker build -t . docker run -p, FROM, WORKDIR, COPY, RUN, CMD, requirements.txt, DockerFile.

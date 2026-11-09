@@ -5,7 +5,7 @@ After=network.target
 [Service]
 Type=simple
 User=change_user
-ExecStart=change_execStart
+ExecStart=/morning_report.sh
 Restart=on-failure
 RestartSec=5
 

@@ -2,7 +2,7 @@
 
 BASE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 LOGS_DIR="$BASE_DIR/logs"
-SOURCES_DIR="$BASE_DIR/sources"
+SOURCE_DIR="$BASE_DIR/sources"
 SCRIPTS_DIR="$BASE_DIR/scripts"
 
 logrotate_file_name="bolaji-infra-lab"
@@ -14,16 +14,17 @@ user_name="$(whoami)"
 systemd_dir="/etc/systemd/system"
 logrotate_dir="/etc/logrotate.d"
 
-morning_report_file="$SCRIPTS_DIR/morning_report.sh"
+morning_report_path="$SCRIPTS_DIR/morning_report.sh"
 
-systemd_file="$SOURCES_DIR/$systemd_file_name"
-logrotate_file="$SOURCES_DIR/$logrotate_file_name"
-timer_file="$SOURCES_DIR/$timer_file_name"
+systemd_file="$SOURCE_DIR/$systemd_file_name"
+logrotate_file="$SOURCE_DIR/$logrotate_file_name"
+timer_file="$SOURCE_DIR/$timer_file_name"
 
-sudo cp $logrotate_file $logrotate_dir && sudo cp $systemd_file $systemd_dir && sudo cp $timer_file $systemd_dir
+sudo cp $systemd_file $systemd_dir && sudo cp $logrotate_file $logrotate_dir && sudo cp $timer_file $systemd_dir
 
+sudo sed -i "s|change_execStart|$morning_report_path|g" "$systemd_dir/$systemd_file_name"
+sudo sed -i "s|change_user|$user_name|g" "$systemd_dir/$systemd_file_name"
 sudo sed -i "s|tobereplaced|$LOGS_DIR|g" "$logrotate_dir/$logrotate_file_name"
-sudo sed -i "s|change_user|$user_name|g" "$systemd_dir/$systemd_file_name" && sudo sed -i "s|change_execStart|$morning_report_file|g" "$systemd_dir/$systemd_file_name"
 
 sudo systemctl daemon-reload
-sudo systemctl enable --now morning_report.timer
+sudo systemctl reenable --now $timer_file_name
