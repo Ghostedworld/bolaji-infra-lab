@@ -116,3 +116,7 @@ Here I learn about using Docker AWS and Terraform.
 Day 29:
 Today i installed Docker, created a basic python fastapi that returns success if done correctly, wrote my first docker code(still need more practice) and then built a docker image of it and ran it.
 Tools: Docker, FastAPI, docker build -t . docker run -p, FROM, WORKDIR, COPY, RUN, CMD, requirements.txt, DockerFile.
+
+Day 30:
+Today i had to work with reducing the docker image file, by using the multi-stage docker build(AS builder) to reduce the image size to 143mb from 250mb.
+Tools: AS Builder, ENV, Alpine linux base.
