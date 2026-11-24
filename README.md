@@ -120,3 +120,11 @@ Tools: Docker, FastAPI, docker build -t . docker run -p, FROM, WORKDIR, COPY, RU
 Day 30:
 Today i had to work with reducing the docker image file, by using the multi-stage docker build(AS builder) to reduce the image size to 143mb from 250mb.
 Tools: AS Builder, ENV, Alpine linux base.
+
+Day 31:
+I took some few days away after finishing day 31 due to some personal issues so i wasnt able to log it until now. I updated my api to create a visitr log file inside my container, and then i had to mount a docker volume to make sure the data inside my container(The visitor log) stays even if my container gets deleted.
+Tools: docker volume create, docker rm -rf container name, docker run -d -p -v volume_name:/app/logs --name containe_rname image_name, docker ps, docker volume ls, docker exec container_name linux_command docker_folder.
+
+Day 32:
+Today I spinned up a second container running a Redis database and then creating a custom Docker network so the api container can talk to the database container using its container name as the host URL.
+Tools: Redis, docker network create, docker network ls, docker -d --name container_name --network network_name redis:alpine, docker -d -p --name --network network_name image_name.
