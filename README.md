@@ -128,3 +128,7 @@ Tools: docker volume create, docker rm -rf container name, docker run -d -p -v v
 Day 32:
 Today I spinned up a second container running a Redis database and then creating a custom Docker network so the api container can talk to the database container using its container name as the host URL.
 Tools: Redis, docker network create, docker network ls, docker -d --name container_name --network network_name redis:alpine, docker -d -p --name --network network_name image_name.
+
+Day 33:
+Today I worked with creating a docker compose.yaml file to automatically doing what I was doing on day 32, it handled the creation of the docker image, the network create, the redis:alpine image and the api container and maps the host port to the container port as it was written in the compose file. Then i ran docker compose up -d --build, and after i confirmed everything was working well i ran docker compose down.
+Tools: docker compose up -d --build, services, web, build, port, depends_on, redis image, docker compose down.
