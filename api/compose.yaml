@@ -3,9 +3,11 @@ services:
     build: .
     ports:
       - 8080:8080
+    environment:
+      - REDIS_PASSWORD
     depends_on:
       - redis
     
   redis:
     image: redis:alpine
-    
+    command: redis-server -- requirepass ${REDIS_PASSWORD}

@@ -132,3 +132,7 @@ Tools: Redis, docker network create, docker network ls, docker -d --name contain
 Day 33:
 Today I worked with creating a docker compose.yaml file to automatically doing what I was doing on day 32, it handled the creation of the docker image, the network create, the redis:alpine image and the api container and maps the host port to the container port as it was written in the compose file. Then i ran docker compose up -d --build, and after i confirmed everything was working well i ran docker compose down.
 Tools: docker compose up -d --build, services, web, build, port, depends_on, redis image, docker compose down.
+
+Day 34:
+I worked on securing my redis database by creating a .env file and putting a  password there to lock it so that only the container with access to the password can manipulate the database, and keeping the file out of github.
+Tools: .env, environment.

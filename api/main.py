@@ -6,7 +6,7 @@ import os
 
 app = FastAPI()
 
-r = redis.Redis(host="redis", port=6379, decode_responses=True)
+r = redis.Redis(host="redis", port=6379, password=os.getenv("REDIS_PASSWORD"), decode_responses=True)
 
 os.makedirs("logs", exist_ok=True)
 
