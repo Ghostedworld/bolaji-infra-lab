@@ -136,3 +136,10 @@ Tools: docker compose up -d --build, services, web, build, port, depends_on, red
 Day 34:
 I worked on securing my redis database by creating a .env file and putting a  password there to lock it so that only the container with access to the password can manipulate the database, and keeping the file out of github.
 Tools: .env, environment.
+
+Day 35:
+Free day so i used it to go away what i learnt over the week.
+
+Day 36:
+Today I worked with tagging my image and pushing it to a public container registry so it can be downloaded from anywhere for use.
+Tools: Docker push, docker login, docker build -t username/projectname:v1.
