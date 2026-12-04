@@ -143,3 +143,7 @@ Free day so i used it to go away what i learnt over the week.
 Day 36:
 Today I worked with tagging my image and pushing it to a public container registry so it can be downloaded from anywhere for use.
 Tools: Docker push, docker login, docker build -t username/projectname:v1.
+
+Day 37:
+I created an aws console account and then configured it, creating a IAM user after that and then connecting it to my wss/cli to run terraform. I will admit i didn't understand the code I was copying into my main.tf file, but i'll get there soon. After creating the main.tf file, i then ran terraform init, terraform validate, terrafrom plan and then terraform apply. After confirming everything is working as it should, then i used terraform destroy.
+Tools: terraform init, terraform validate, terraform plan, terraform apply, terraform destroy, aws configure.
