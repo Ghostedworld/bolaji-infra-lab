@@ -147,3 +147,7 @@ Tools: Docker push, docker login, docker build -t username/projectname:v1.
 Day 37:
 I created an aws console account and then configured it, creating a IAM user after that and then connecting it to my wss/cli to run terraform. I will admit i didn't understand the code I was copying into my main.tf file, but i'll get there soon. After creating the main.tf file, i then ran terraform init, terraform validate, terrafrom plan and then terraform apply. After confirming everything is working as it should, then i used terraform destroy.
 Tools: terraform init, terraform validate, terraform plan, terraform apply, terraform destroy, aws configure.
+
+Day 38:
+Today is about migrating the terraform.tfstate file so that its stored to inside the s3 bucket created using the "backend s3".
+Tools: backend s3, bucket, key, region, encrypt, use_lockfile, terraform init -migrate-state, aws s3 ls, aws s3 ls s3://bucketname, terraform state list.
