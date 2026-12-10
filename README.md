@@ -151,3 +151,8 @@ Tools: terraform init, terraform validate, terraform plan, terraform apply, terr
 Day 38:
 Today is about migrating the terraform.tfstate file so that its stored to inside the s3 bucket created using the "backend s3".
 Tools: backend s3, bucket, key, region, encrypt, use_lockfile, terraform init -migrate-state, aws s3 ls, aws s3 ls s3://bucketname, terraform state list.
+
+Day 39:
+Provisioned a custom AWS VPC, public subnet (`10.0.1.0/24`), internet gateway, and public route table (`0.0.0.0/0`) using Terraform, backed by the S3 remote state bucket. Learned how Terraform resource references (`aws_vpc.main.id`, `aws_internet_gateway.igw.id`) establish implicit dependencies and pass live AWS resource IDs between blocks.
+Struggled with: Wrapping resource references in quotes (`"aws_vpc.main.id"`), which caused AWS to reject the literal string with `InvalidVpcId.Malformed` until I removed the quotes and re-ran `terraform apply`.
+Tools: aws_vpc, aws_subnet, aws_internet_gateway, aws_route_table, aws_route_table_assciation.
