@@ -5,13 +5,6 @@ terraform {
       version = "~> 5.0"
     }
   }
-  backend "s3" {
-    bucket = "bolaji-infra-lab-37-20261205221801492400000001"
-    key = "prod/network/terraform.tfstate"
-    region = "us-east-1"
-    encrypt = true
-    use_lockfile = true
-  }
 }
 
 provider "aws" {
@@ -23,50 +16,62 @@ resource "aws_s3_bucket" "lab_bucket" {
   force_destroy = true
 }
 
-resource "aws_vpc" "main" {
-  cidr_block = "10.0.0.0/16"
-  enable_dns_hostnames = true
-  enable_dns_support = true
+resource "aws_security_group" "web_sg" {
+  name = "web-server-sg"
+  description = "Allow HTTP/HTTPS inbound and all outbound traffic"
+  vpc_id = aws_vpc.main.id
 
   tags = {
-    Name = "main-vpc"
+    Name = "web-server-sg"
+  }
+
+  lifecycle {
+    create_before_destroy = true
   }
 }
 
-resource "aws_internet_gateway" "igw" {
-  vpc_id = aws_vpc.main.id
+resource "aws_vpc_security_group_ingress_rule" "allow_ssh" {
+  security_group_id = aws_security_group.web_sg.id
+  description = "SSH from anywhere"
+  cidr_ipv4 = "0.0.0.0/0"
+  from_port = 22
+  to_port = 22
+  ip_protocol = "tcp"
+}
+resource "aws_vpc_security_group_ingress_rule" "allow_https" {
+  security_group_id = aws_security_group.web_sg.id
+  description = "HTTPS from anywhwere"
+  cidr_ipv4 = "0.0.0.0/0"
+  from_port = 80
+  to_port = 80
+  ip_protocol = "tcp"
+}
+
+resource "aws_vpc_security_group_egress_rule" "allow_all_outbound" {
+  security_group_id = aws_security_group.web_sg.id
+  description = "Allow all outbound IPv4 traffic"
+  cidr_ipv4 = "0.0.0.0/0"
+  ip_protocol = "-1" # "-1"
+}
+data "aws_ami" "ubuntu" {
+  most_recent = true
+  owners = ["099720109477"]
   
-  tags = {
-    Name = "main-igw"
+  filter {
+    name = "name"
+    values = ["ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-amd64-server-*"]
   }
 }
 
-resource "aws_subnet" "public" {
-  vpc_id = aws_vpc.main.id
-  cidr_block = "10.0.1.0/24"
-  availability_zone = "us-east-1a"
-  map_public_ip_on_launch = true
-
-  tags = {
-    Name = "public_subnet_1"
-  }
-
-}
-
-resource "aws_route_table" "public" {
-  vpc_id = aws_vpc.main.id
-  
-  route {
-    cidr_block = "0.0.0.0/0"
-    gateway_id = aws_internet_gateway.igw.id
-  }
-
-  tags = {
-    Name = "public-rt"
-  }
-}
-
-resource "aws_route_table_association" "public" {
+resource "aws_instance" "web_server" {
+  ami = data.aws_ami.ubuntu.id
   subnet_id = aws_subnet.public.id
-  route_table_id = aws_route_table.public.id
+  vpc_security_group_ids = [aws_security_group.web_sg.id]
+  key_name = "bolaji-ec2"
+  instance_type = "t3.micro"
+  associate_public_ip_address = true
+
+  tags = {
+    Name = "bolaji-day40-ec2"
+  }
 }

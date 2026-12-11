@@ -156,3 +156,16 @@ Day 39:
 Provisioned a custom AWS VPC, public subnet (`10.0.1.0/24`), internet gateway, and public route table (`0.0.0.0/0`) using Terraform, backed by the S3 remote state bucket. Learned how Terraform resource references (`aws_vpc.main.id`, `aws_internet_gateway.igw.id`) establish implicit dependencies and pass live AWS resource IDs between blocks.
 Struggled with: Wrapping resource references in quotes (`"aws_vpc.main.id"`), which caused AWS to reject the literal string with `InvalidVpcId.Malformed` until I removed the quotes and re-ran `terraform apply`.
 Tools: aws_vpc, aws_subnet, aws_internet_gateway, aws_route_table, aws_route_table_assciation.
+
+### Day 40 — The Engine (EC2)
+- **Date:** 2026-12-11
+- **Environment:** AWS (`us-east-1`), WSL, `tmux`, `vim`, Git (`bolaji-infra-lab`)
+- **What Was Built & Verified:**
+  - Configured `aws_security_group` (`web_sg`) in `aws_vpc.main.id` with standalone `aws_vpc_security_group_ingress_rule` and `aws_vpc_security_group_egress_rule` resources (including SSH port 22 and HTTP port 80).
+  - Looked up Ubuntu 24.04 Noble AMI dynamically via `data "aws_ami" "ubuntu"` (owner `099720109477`).
+  - Launched `aws_instance.web_server` (`t3.micro`) into `aws_subnet.public.id` with `key_name = "bolaji-ec2"` and `associate_public_ip_address = true`.
+  - Verified SSH access from WSL using `~/.ssh/bolaji-ec2` (`chmod 600`) as `ubuntu` onto the instance in `10.0.1.0/24`.
+- **Key Takeaways:**
+  - `vpc_security_group_ids` takes a list (`[...]`); repeated rule resources require unique local names.
+  - Existing `~/.ssh/bolaji-ec2` key (without `.pem`) works directly with `ssh -i ~/.ssh/bolaji-ec2 ubuntu@<public_ip>`.
+Tools: aws_instance, aws_vpc_group, aws_vpc_group_ingress, aws_vpc_group_egress, aws_security_group.
