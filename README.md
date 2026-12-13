@@ -169,3 +169,16 @@ Tools: aws_vpc, aws_subnet, aws_internet_gateway, aws_route_table, aws_route_tab
   - `vpc_security_group_ids` takes a list (`[...]`); repeated rule resources require unique local names.
   - Existing `~/.ssh/bolaji-ec2` key (without `.pem`) works directly with `ssh -i ~/.ssh/bolaji-ec2 ubuntu@<public_ip>`.
 Tools: aws_instance, aws_vpc_group, aws_vpc_group_ingress, aws_vpc_group_egress, aws_security_group.
+
+### Day 41 — The Automation (`user_data`)
+- **Date:** 2026-12-13
+- **Environment:** AWS (`us-east-1`), WSL, `tmux`, `vim`, Git (`bolaji-infra-lab`)
+- **What Was Built & Verified:**
+  - Destroyed previous `aws_instance.web_server` via `terraform destroy -target=aws_instance.web_server` while preserving network/security/state resources.
+  - Wired `user_data = file("${path.module}/user_data.sh")` into `aws_instance.web_server` to automate Docker installation on first boot.
+  - Caught and fixed a bug in `user_data.sh` where `apt-get update` was passed extra package arguments (`install -y ...`), aborting the script under `set -euxo pipefail`.
+  - Recreated the EC2 instance via `terraform apply`, verified `cloud-init` completed cleanly, and confirmed Docker installed automatically on boot.
+- **Key Takeaways:**
+  - `set -euxo pipefail` fails fast on bad flags/commands—always inspect `/var/log/cloud-init-output.log` when `user_data` doesn't produce the expected result.
+  - `cloud-init` user data runs on initial instance creation/boot, so fixing `user_data.sh` requires replacing the instance to test a clean first-boot run.
+  Tools: userdata, terraform destroy -target=aws_instance.web_server, ssh -i ~/.ssh/file ubuntu@public_ip.
