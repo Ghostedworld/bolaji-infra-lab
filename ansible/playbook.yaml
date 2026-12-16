@@ -1,0 +1,17 @@
+---
+- name: Configure web server
+  hosts: web
+  become: true
+ 
+  tasks:
+   - name: Update apt cache and install nginx
+     ansible.builtin.apt:
+       name: nginx
+       state: present
+       update_cache: true
+
+   - name: Copy index.html.j to web root
+     ansible.builtin.template:
+       src: index.html.j2
+       dest: /var/www/html/index.html
+       mode: "0644"

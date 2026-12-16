@@ -190,3 +190,7 @@ Tools: aws_db_instance, aws_security_group for the db, nc -zv -w 5 <RDS_ENDPOINT
 Day 44:
 Today I used terraform destroy to destroy all my resources, except my aws_s3_bucket resource. It was kinda tricky as terraform destroy can either be used on one or all. So initiailly in my bucket resource i gave it a lifecyle with prevent_delete as false, which wold prevent it from being deleted by then terraform refused to delete the rest as my new update was now holding it up. So i had to remove that, then used terraform state rm aws_s3_bucket.lab_bucket, and then terraform plan -destroy, terraform destroy anad finally terraform state import aws_s3_bucket.lab_bucket actualbucketname. That fixed it.
 Tools: terraform plan -destroy, terraform state rm resource, terraform import resourcename bucketname.
+
+Day 45:
+I worked with Ansible today, I was to install it, and write a playbook that installs docker and copies application code to my EC2 instance, and I'm to confirm the installed application works, buuuut, my terraform code already installed docker on my instance using user_data, so i installed nginx, and created an index.html file to copy, and then confirmed Nginx was installed on my server and the files were copied into my server.
+Tools: Ansilbe, ansible-inventory inventory.ini web -m ping, ansible-playbook inventory.ini playbook.yaml --syntax-check, ansible-playbook inventory.ini playbook.yaml.
