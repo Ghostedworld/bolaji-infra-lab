@@ -1,17 +1,93 @@
 ---
-- name: Configure web server
+- name: Configure full web stack (Docker + App + Nginx Reverse Proxy)
   hosts: web
   become: true
  
   tasks:
-   - name: Update apt cache and install nginx
+   - name: Install Nginx and Docker Prequisites
      ansible.builtin.apt:
-       name: nginx
+       name:
+        - nginx
+        - docker-ce
+        - docker-ce-cli
+        - containerd.io
+        - docker-compose-plugin
        state: present
        update_cache: true
+   - name: Ensure Docker and Nginx are restarted on boot
+     ansible.builtin.service:
+       name: "{{ item }}"
+       state: restarted
+     loop:
+         - docker
+         - nginx
 
-   - name: Copy index.html.j to web root
-     ansible.builtin.template:
-       src: index.html.j2
-       dest: /var/www/html/index.html
+   - name: Ensure app directory exists
+     ansible.builtin.file:
+       path: /opt/bolaji-infra-lab
+       state: directory
+       owner: ubuntu
+       group: ubuntu
+       mode: "0755"
+
+   - name: Copy Docker-compose.yml to server
+     ansible.builtin.copy:
+       src: ../api/compose.yaml
+       dest: /opt/bolaji-infra-lab/docker-compose.yml
+       owner: ubuntu
+       group: ubuntu
        mode: "0644"
+  
+   - name: Copy .env file to server
+     ansible.builtin.copy:
+       src: ../api/.env
+       dest: /opt/bolaji-infra-lab/.env
+       owner: ubuntu
+       group: ubuntu
+       mode: "0600"
+
+   - name: Sync API build context (if building locally)
+     ansible.builtin.copy:
+       src: ../api/
+       dest: /opt/bolaji-infra-lab/
+       owner: ubuntu
+       group: ubuntu
+       mode: "0644"
+
+   - name: Start Docker container(s)
+     ansible.builtin.command: docker compose up -d
+     args:
+       chdir: /opt/bolaji-infra-lab
+     register: compose_result
+     changed_when: '"Started" in compose_result.stderr or "Created" in compose_result.stderr'
+
+   - name: Deploy Nginx reverse Proxy Config from template
+     ansible.builtin.template:
+       src: nginx_proxy.conf.j2
+       dest: /etc/nginx/sites-available/bolaji-app
+       mode: "0644"
+     notify: Reload Nginx
+
+   - name: Enable Default Nginx symlink
+     ansible.builtin.file:
+       src: /etc/nginx/sites-available/bolaji-app
+       dest: /etc/nginx/sites-enabled/bolaji-app
+       state: link
+     notify: Reload Nginx
+
+   - name: Remove default Nginx site
+     ansible.builtin.file:
+       path: /etc/nginx/sites-enabled/default
+       state: absent
+     notify: Reload Nginx
+
+   - name: Ensure Nginx is started on boot
+     ansible.builtin.service:
+       name: nginx
+       state: started
+       enabled: true
+  handlers:
+   - name: Reload Nginx
+     ansible.builtin.service:
+       name: nginx
+       state: reloaded

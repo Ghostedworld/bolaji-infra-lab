@@ -194,3 +194,30 @@ Tools: terraform plan -destroy, terraform state rm resource, terraform import re
 Day 45:
 I worked with Ansible today, I was to install it, and write a playbook that installs docker and copies application code to my EC2 instance, and I'm to confirm the installed application works, buuuut, my terraform code already installed docker on my instance using user_data, so i installed nginx, and created an index.html file to copy, and then confirmed Nginx was installed on my server and the files were copied into my server.
 Tools: Ansilbe, ansible-inventory inventory.ini web -m ping, ansible-playbook inventory.ini playbook.yaml --syntax-check, ansible-playbook inventory.ini playbook.yaml.
+
+## Day 46 — Automated Full-Stack Deployment (Ansible + Docker + Nginx)
+
+**Date:** 2026-12-18  
+**Environment:** AWS (`us-east-1`), Ubuntu 24.04 EC2 (`3.228.22.236`), Ansible, Docker Compose, Nginx  
+**Status:** Complete (`ok=13 changed=11 unreachable=0 failed=0`)
+
+### What Was Built
+- Automated end-to-end server provisioning via a single Ansible playbook (`ansible/playbook.yaml`):
+  - Installed Nginx and Docker packages (`docker-ce`, `docker-ce-cli`, `containerd.io`, `docker-compose-plugin`) without brittle version pins.
+  - Created `/opt/bolaji-infra-lab`, synced the API build context, `.env` (`0600`), and Compose configuration.
+  - Started the containerized app stack with `docker compose up -d` using `register` + `changed_when` for accurate change reporting.
+  - Deployed the Nginx reverse proxy config from a Jinja2 template (`nginx_proxy.conf.j2`), enabled the `sites-enabled/bolaji-app` symlink, removed the default site, and wired a `Reload Nginx` handler (`state: reloaded`).
+- Verified live HTTP routing through Nginx on port 80 returning `HTTP/1.1 200 OK` with `{"status":"success","visits":1}`.
+
+### Key Issues Encountered & Fixes
+1. **Inventory parse error & duplicate `notify:` key:** Fixed `inventory.ini` host group formatting and removed duplicate `notify:` mapping in `playbook.yaml`.
+2. **APT dependency conflict (`containerd.io` vs. `docker.io`):** Dropped exact version pins and aligned Ansible with Docker's official repository packages (`docker-ce` + `docker-compose-plugin`) already configured on the AMI.
+3. **Missing `.env` (`REDIS_PASSWORD` warning):** Added an explicit copy task for `../api/.env` (`mode: "0600"`) and synced the API build context before running `docker compose up -d`.
+4. **Nginx startup failure & task ordering:** Caught a missing semicolon on `server_name` in `nginx_proxy.conf.j2`, fixed `Remove default Nginx site` to target `/etc/nginx/sites-enabled/default` (not the directory), moved template/symlink deployment ahead of starting `nginx`, and changed the handler from `started` to `reloaded`.
+
+### Verification
+```bash
+ansible-playbook -i inventory.ini playbook.yaml
+curl -i [http://3.228.22.236/](http://3.228.22.236/)
+# HTTP/1.1 200 OK
+# {"status":"success","visits":1}
